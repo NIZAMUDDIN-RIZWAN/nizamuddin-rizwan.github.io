@@ -78,3 +78,28 @@ section:not(.hero):not(:first-of-type){content-visibility:auto;contain-intrinsic
 .spd-bg{filter:none!important;animation:none!important}
 #nebula{will-change:auto}
 html.calm *:before,html.calm *:after{animation-duration:0s!important}
+
+/* ===== RED: System status tiles + Core systems reactor ===== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes crang{to{--ang:360deg}}@keyframes crflk{0%,90%,100%{opacity:1}92%{opacity:.35}94%{opacity:1}97%{opacity:.6}}
+.tele .tc{border-color:#ff1f4577!important;background:linear-gradient(160deg,#2a0510,#0a0206)!important}
+.tele .tc small{color:#ff9aa8!important}
+.tele .lcd{color:#fff!important;text-shadow:0 0 10px #ff1f45,0 0 30px #ff1f45!important}.tele .lcd:before{color:#ff1f4524!important}
+.tele .lcd i{animation:crflk 6s infinite}
+.tele .led u.on{background:#ff1f45!important;box-shadow:0 0 10px #ff1f45!important}.tele .led u.on:nth-child(n+9){background:#ffb02e!important;box-shadow:0 0 10px #ffb02e!important}
+.tele .tc:after{background:linear-gradient(#ff1f4538,#0000)!important}
+.tele .tc:before{background:repeating-linear-gradient(90deg,#ff1f4512 0 1px,#0000 1px 14px)!important}
+.tele .tc i.sp path{stroke:#ff5a73}
+.tele .tc:hover{translate:0 -6px;box-shadow:0 0 36px #ff1f4577}
+.crt{position:absolute;right:26px;top:11px;font:600 8px ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#ff9aa8}
+.crt:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff1f45;margin-right:6px;box-shadow:0 0 8px #ff1f45;animation:crblink2 1s steps(1) infinite}
+.crb{position:absolute;inset:0;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),#0000 0 72%,#ff1f45 88%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:crang 3.6s linear infinite}
+.reactor,.reactor .rp{color:#ff9aa8!important}
+.reactor .rp{border-color:#ff1f4577!important;background:linear-gradient(160deg,#2a051099,#0a020699)!important}
+.reactor .rp .bar{background:#ff1f4522!important}
+.reactor .rp .bar i{background:repeating-linear-gradient(90deg,#ff1f45 0 6px,#0000 6px 8px)!important;box-shadow:0 0 10px #ff1f45!important;animation:crbf 2.2s ease-in-out infinite}
+@keyframes crbf{50%{opacity:.7}}
+.rh{color:#ff5a73!important}.rh b{color:#ffb02e!important;text-shadow:0 0 18px #ff1f45}
+.rc{filter:drop-shadow(0 0 28px #ff1f4599)!important}
+.crecg path{stroke:#ff3d5a!important}
+.wave i{background:linear-gradient(#ffb02e,#ff1f45)!important}

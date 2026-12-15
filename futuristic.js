@@ -47,8 +47,8 @@ function spdHTML(s){
   for(let v=0;v<=100;v+=2){const mj=v%10===0,[x1,y1]=P(mj?191:195,aOf(v)),[x2,y2]=P(202,aOf(v));tk+=`<line class="tk${mj?' mj':''}${v>=80?' hot':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;if(mj){const[x,y]=P(219,aOf(v));tn+=`<text class="tn${v>=80?' hot':''}" x="${x}" y="${y}">${v}</text>`}}
   /* 8 chunky red blocks, like a classic gauge */
   let sg='';const GAP=1.7;
-  for(let k=0;k<NSEG;k++){const a0=A0+SWP*k/NSEG+GAP,a1=A0+SWP*(k+1)/NSEG-GAP,t=k/(NSEG-1),[x1,y1]=P(132,a0),[x2,y2]=P(188,a0),[x3,y3]=P(188,a1),[x4,y4]=P(132,a1);
-    sg+=`<path class="sg" style="--q:${k}" fill="hsl(${(356+t*10)%360|0},${88+t*12|0}%,${20+t*40|0}%)" d="M${x1} ${y1}L${x2} ${y2}A188 188 0 0 1 ${x3} ${y3}L${x4} ${y4}A132 132 0 0 0 ${x1} ${y1}Z"/>`}
+  for(let k=0;k<NSEG;k++){const a0=A0+SWP*k/NSEG+GAP,a1=A0+SWP*(k+1)/NSEG-GAP,t=k/(NSEG-1),ro=152+38*t,[x1,y1]=P(132,a0),[x2,y2]=P(ro,a0),[x3,y3]=P(ro,a1),[x4,y4]=P(132,a1);
+    sg+=`<path class="sg" style="--q:${k}" fill="hsl(${(356+t*10)%360|0},${88+t*12|0}%,${20+t*40|0}%)" d="M${x1} ${y1}L${x2} ${y2}A${ro} ${ro} 0 0 1 ${x3} ${y3}L${x4} ${y4}A132 132 0 0 0 ${x1} ${y1}Z"/>`}
   /* fine inner scale + decor */
   let fin='';for(let k=0;k<=40;k++){const[x1,y1]=P(112,aOf(k*2.5)),[x2,y2]=P(k%4?118:124,aOf(k*2.5));fin+=`<line class="fn" style="--q:${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
   const [sx,sy]=P(128,A0);
@@ -66,9 +66,10 @@ function spdHTML(s){
 <line x1="-10" y1="200" x2="410" y2="200" stroke="#ff1f45" stroke-opacity=".7" stroke-width="2"/>
 ${tk}${tn}${fin}${sg}
 <path class="swp-sec" fill="#ff1f45" fill-opacity=".12" d="M200 200L${sx} ${sy}Z"/>
+<path class="chase" d="${arcD(124,0,100)}"/><path class="glint" d="${arcD(197,0,100)}"/>
 <path class="prog" pathLength="100" d="${arcD(192,0,100)}" filter="url(#${u}g)"/>
-<g class="nd" transform="rotate(${A0} 200 200)"><polygon points="-30,-6 6,-9 168,-1.2 168,1.2 6,9 -30,6" transform="translate(200 200)" fill="url(#${u}n)"/></g>
-<circle cx="200" cy="200" r="34" fill="none" stroke="#ff1f45" stroke-opacity=".5" stroke-dasharray="5 6" class="hub-ring"/>
+<g class="nd" transform="rotate(${A0} 200 200)"><polygon points="-30,-6 6,-9 168,-1.2 168,1.2 6,9 -30,6" transform="translate(200 200)" fill="url(#${u}n)"/><circle class="tipdot" cx="366" cy="200" r="4.5"/><circle class="tipring" cx="366" cy="200" r="4.5"/></g>
+<circle class="hw" cx="200" cy="200" r="30"/><circle class="hw b" cx="200" cy="200" r="30"/><circle cx="200" cy="200" r="34" fill="none" stroke="#ff1f45" stroke-opacity=".5" stroke-dasharray="5 6" class="hub-ring"/>
 <circle cx="200" cy="200" r="27" fill="#1a0a10" stroke="#ff1f45" stroke-width="2.5"/><circle cx="200" cy="200" r="19" fill="#3a3a44"/><circle cx="200" cy="200" r="10" fill="url(#${u}h)" class="hub-core"/>
 <text class="rd" x="200" y="262"><tspan class="num">0</tspan><tspan class="u" dx="3">%</tspan></text>
 <text class="nm" x="200" y="296"><tspan class="nmt">AVERAGE</tspan></text>
@@ -181,7 +182,7 @@ if(!reduce){
   let lw=innerWidth;size();addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;size()}});
   addEventListener('pointermove',v=>{mx=v.clientX;my=v.clientY},{passive:true});
   addEventListener('pointerleave',()=>{mx=my=-999});
-  let fr=0;(function tick(){requestAnimationFrame(tick);if(document.hidden||(fr^=1))return;g.clearRect(0,0,W,H);if(calm())return;
+  let fr=0;(function tick(){requestAnimationFrame(tick);if(document.hidden||window.__nvS||(fr^=1))return;g.clearRect(0,0,W,H);if(calm())return;
     const A=D.accent||'#a855f7',B=D.accent2||'#ec4899';
     for(let i=0;i<pts.length;i++){const p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
       const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130&&d>0){p.x+=dx/d*1.1;p.y+=dy/d*1.1}

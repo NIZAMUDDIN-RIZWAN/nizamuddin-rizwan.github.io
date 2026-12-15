@@ -179,3 +179,18 @@ html.calm .spd-embers,html.calm #nebula{display:none}
 .spd-svg{filter:none;drop-shadow:none}
 .spd-bg{filter:none!important;animation:none!important;inset:6% 0 20%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 100%,#ff1f4545,#0000 68%)}
 .spd-lines,.spd-embers{border-radius:50% 50% 0 0}
+
+/* ---- speedometer: extra motion ---- */
+.spd-svg .sg{transform-origin:200px 200px;animation:sgpop .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--q)*90ms)}
+.spd-svg .sg.on{animation:sgpop .7s cubic-bezier(.2,1.4,.4,1) both,sgp 2.6s ease-in-out infinite;animation-delay:calc(var(--q)*90ms),calc(var(--q)*.18s)}
+@keyframes sgpop{from{transform:scale(.86)}to{transform:scale(1)}}
+.spd-svg .chase{fill:none;stroke:#ffd0d6;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 13;opacity:.7;animation:flow 2.4s linear infinite}
+.spd-svg .glint{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:38 700;stroke-dashoffset:38;opacity:.9;animation:glint 3.4s ease-in-out infinite}
+@keyframes glint{to{stroke-dashoffset:-660}}
+.spd-svg .hw{fill:none;stroke:#ff1f45;stroke-width:2;transform-origin:200px 200px;animation:hwave 2.6s ease-out infinite}.spd-svg .hw.b{animation-delay:1.3s}
+@keyframes hwave{from{transform:scale(1);opacity:.8}to{transform:scale(4.2);opacity:0}}
+.spd-svg .tipdot{fill:#fff}.spd-svg .tipring{fill:none;stroke:#ff5a73;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:tipp 1.2s ease-out infinite}
+@keyframes tipp{from{transform:scale(1);opacity:1}to{transform:scale(4);opacity:0}}
+.spd-svg .rd{animation:numglow 2.2s ease-in-out infinite}@keyframes numglow{50%{filter:drop-shadow(0 0 22px #ff1f45)}}
+.spd-stage:hover .spd-svg .sg.on{animation-duration:.7s,1s}
+@media(prefers-reduced-motion:reduce){.spd-svg .chase,.spd-svg .glint,.spd-svg .hw,.spd-svg .tipring,.spd-svg .rd{animation:none}}

@@ -1,0 +1,93 @@
+/* nova.css — extra futuristic layer for every section (loaded last; uses the site's own colours) */
+/* section dividers with a travelling gleam */
+section+section:before{content:"";position:absolute;left:6%;right:6%;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,#0000,#fff,#0000) -200px 0/200px 100% no-repeat,linear-gradient(90deg,#0000,var(--a),var(--a2),#0000);opacity:.7}
+section.nv-on+section:before,section.nv-on:before{animation:nvgl 5s linear infinite}
+@keyframes nvgl{to{background-position:calc(100% + 200px) 0,0 0}}
+/* headings: HUD tag, underline sweep */
+h2[data-nv]:before{content:attr(data-nv);display:block;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.34em;color:var(--a2);margin-bottom:8px}
+.head h2:after{content:"";display:block;height:3px;width:0;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--a),var(--a2));box-shadow:0 0 14px var(--a);transition:width 1s .3s cubic-bezier(.2,.8,.2,1)}
+.head.in h2:after{width:120px}
+/* hero aurora + parallax */
+.nvaur{position:absolute;inset:-25%;z-index:0;pointer-events:none;opacity:.55;background:conic-gradient(from 0deg,#a855f733,#0000 22%,#19e3e326 48%,#0000 72%,#ec489933);-webkit-mask:radial-gradient(circle,#000 8%,#0000 62%);mask:radial-gradient(circle,#000 8%,#0000 62%)}
+section.nv-on .nvaur{animation:spin 38s linear infinite}
+.hero{overflow:hidden}.hero .w{position:relative;z-index:1}
+.hero .face{translate:0 calc(var(--nvy,0)*-.05px)}
+/* card brackets + sweeping border */
+.nvk{position:absolute;inset:8px;pointer-events:none;opacity:.3;transition:inset .3s,opacity .3s;background:
+linear-gradient(var(--a2),var(--a2)) 0 0/14px 1.5px,linear-gradient(var(--a2),var(--a2)) 0 0/1.5px 14px,
+linear-gradient(var(--a2),var(--a2)) 100% 0/14px 1.5px,linear-gradient(var(--a2),var(--a2)) 100% 0/1.5px 14px,
+linear-gradient(var(--a2),var(--a2)) 0 100%/14px 1.5px,linear-gradient(var(--a2),var(--a2)) 0 100%/1.5px 14px,
+linear-gradient(var(--a2),var(--a2)) 100% 100%/14px 1.5px,linear-gradient(var(--a2),var(--a2)) 100% 100%/1.5px 14px;background-repeat:no-repeat}
+.card:hover .nvk,.pf:hover .nvk{opacity:1;inset:5px}
+.nvb{position:absolute;inset:0;padding:1.5px;pointer-events:none;border-radius:inherit;opacity:0;background:conic-gradient(from var(--ang),#0000 0 70%,var(--a) 86%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:crang 2.8s linear infinite;animation-play-state:paused;transition:opacity .3s}
+.card:hover .nvb,.pf:hover .nvb{opacity:1;animation-play-state:running}
+/* corner HUD */
+#nvhud{position:fixed;inset:10px;z-index:35;pointer-events:none;font:600 9px ui-monospace,Menlo,monospace;letter-spacing:.24em;color:var(--mut)}
+#nvhud i{position:absolute;width:22px;height:22px;border:1.5px solid color-mix(in srgb,var(--a2) 70%,#0000)}
+#nvhud .a{left:0;top:0;border-right:0;border-bottom:0}#nvhud .b{right:0;top:0;border-left:0;border-bottom:0}#nvhud .c{left:0;bottom:0;border-right:0;border-top:0}#nvhud .d{right:0;bottom:0;border-left:0;border-top:0}
+#nvhud em{position:absolute;bottom:4px;font-style:normal;opacity:.8}#nvhud .l{left:32px}#nvhud .r{right:32px}
+@media(max-width:760px){#nvhud{display:none}}
+/* click shockwave + magnetic buttons */
+.nvsw{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid var(--a2);pointer-events:none;z-index:70;animation:nvsw .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes nvsw{to{transform:scale(9);opacity:0}}
+.btn{transition:translate .2s,transform .2s,box-shadow .3s}.btn:hover{box-shadow:0 0 26px color-mix(in srgb,var(--a) 60%,#0000)}
+/* header glow line */
+header.nvh:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,#0000,var(--a),var(--a2),#0000) 0 0/200% 100%;animation:nvslide 5s linear infinite}
+@keyframes nvslide{to{background-position:200% 0}}
+/* footer perspective grid floor */
+footer{position:relative;overflow:hidden}footer>*{position:relative;z-index:1}
+footer:before{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:220px;pointer-events:none;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--a2) 40%,#0000) 0 1px,#0000 1px 40px) 0 0/100% 40px,repeating-linear-gradient(90deg,color-mix(in srgb,var(--a2) 40%,#0000) 0 1px,#0000 1px 60px);transform:perspective(300px) rotateX(62deg);transform-origin:bottom;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000);opacity:.6}
+footer.nv-on:before{animation:nvfloor 2.4s linear infinite}@keyframes nvfloor{to{background-position:0 40px,0 0}}
+@media(prefers-reduced-motion:reduce){section+section:before,.nvaur,header.nvh:after,footer:before,.nvb{animation:none!important}}
+html.calm section+section:before,html.calm .nvaur,html.calm footer:before{animation:none!important}
+
+/* ===== final polish: smoother, more realistic motion ===== */
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.rv{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter .9s ease-out;will-change:transform,opacity}
+.rv.in{will-change:auto;transition-delay:calc(var(--i,0)*85ms)}
+.card.rv.in:hover{transition-delay:0s}
+.card.rv.in img,.pf.rv.in img{animation:nvimg 1.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes nvimg{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#0000 30%,#ffffff66 50%,#0000 70%);translate:-130% 0;transition:translate .8s cubic-bezier(.16,1,.3,1)}
+.btn:hover:after{translate:130% 0}
+section.nv-on .hero .face,.hero.nv-on .face{animation:nvfl 7s ease-in-out infinite}
+@keyframes nvfl{50%{transform:translateY(-9px)}}
+.spd-grid{perspective:1300px}
+.spd-stage{transition:rotate .6s cubic-bezier(.16,1,.3,1)}
+.nvgl2{position:absolute;inset:0;pointer-events:none;border-radius:50% 50% 0 0;opacity:0;transition:opacity .5s;mix-blend-mode:screen;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,30%),#ffffff24,#ff1f4512 45%,#0000 70%)}
+.spd-stage:hover .nvgl2{opacity:1}
+:focus-visible{outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.rv.in{transition-delay:0s}.card.rv.in img{animation:none}.hero .face{animation:none!important}.spd-stage{transition:none}}
+
+/* ===== PERFORMANCE: animations stay, but only run where the user can see them ===== */
+section:not(.nv-on) *,section:not(.nv-on) *:before,section:not(.nv-on) *:after{animation-play-state:paused!important}
+html.nv-sc .nvaur,html.nv-sc footer:before,html.nv-sc section+section:before,html.nv-sc .wave i,html.nv-sc .crecg svg{animation-play-state:paused!important}
+.rc,.spd-svg,.knob,.horizon{contain:layout paint}
+.lane>div,.pf:before,.nvaur{will-change:transform}
+/* ===== SOCIAL: compact, animated link cards ===== */
+.pf>.nvk,.pf>.nvb{display:none}
+section.social .hubg{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px;perspective:1000px}
+section.social .hubg a.pf{--mx:50%;--my:0%;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i t a" "i s a";align-items:center;column-gap:14px;row-gap:2px;padding:13px 16px;text-align:left;border-radius:18px;transition:translate .5s cubic-bezier(.16,1,.3,1),scale .5s cubic-bezier(.16,1,.3,1),rotate .5s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+section.social .hubg a.pf:hover,section.social .hubg a.pf:active{translate:0 -6px;scale:1.035;box-shadow:0 18px 44px color-mix(in srgb,var(--b) 42%,#0000)}
+section.social .hubg a.pf:before{opacity:.5;animation-play-state:paused;transition:opacity .4s}
+section.social .hubg a.pf:hover:before{opacity:1;animation-play-state:running;animation-duration:2.6s}
+section.social .hubg a.pf:after{border-radius:16px;background:radial-gradient(230px circle at var(--mx) var(--my),color-mix(in srgb,var(--b) 40%,#120a28),#120a28 70%)}
+section.social .hubg .pi{grid-area:i;width:40px;height:40px;font-size:18px;transition:scale .45s cubic-bezier(.3,1.6,.5,1),translate .25s ease-out;box-shadow:0 0 16px color-mix(in srgb,var(--b) 75%,#0000),inset 0 0 8px #ffffff55}
+section.social .hubg .pi img{width:20px;height:20px}
+section.social .hubg .pi:after{inset:-6px;opacity:.45;animation-play-state:paused;transition:opacity .4s,scale .4s}
+section.social .hubg a.pf:hover .pi{scale:1.14}
+section.social .hubg a.pf:hover .pi:after{opacity:1;scale:1.12;animation-play-state:running}
+section.social .hubg b{grid-area:t;margin:0;font-size:14px;text-align:left;letter-spacing:.01em}
+section.social .hubg small{grid-area:s;text-align:left;font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.02em}
+section.social .hubg small:before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;vertical-align:middle;border-radius:50%;background:var(--b);box-shadow:0 0 8px var(--b);animation:nvdot 2.4s ease-in-out infinite}
+@keyframes nvdot{50%{opacity:.35;scale:.7}}
+.pa{grid-area:a;position:relative;z-index:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff26;color:var(--mut);font-size:13px;transition:background .4s,color .4s,translate .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.pa:before{content:"↗"}
+.pf:hover .pa{background:var(--b);color:#fff;border-color:var(--b);translate:3px -3px;box-shadow:0 0 16px var(--b)}
+.pf>.sh{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,#0000 36%,#ffffff30 50%,#0000 64%);translate:-125% 0;transition:translate 1s cubic-bezier(.16,1,.3,1)}
+.pf:hover>.sh{translate:125% 0}
+.pf>.rip{position:absolute;z-index:0;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--b);opacity:.5;pointer-events:none;animation:nvrip .7s ease-out forwards}
+@keyframes nvrip{to{transform:scale(30);opacity:0}}
+@media(max-width:520px){section.social .hubg{grid-template-columns:1fr 1fr;gap:9px}section.social .hubg a.pf{grid-template-columns:auto 1fr;padding:11px 10px;column-gap:9px}.pa{display:none}section.social .hubg b{font-size:12px}section.social .hubg small{font-size:9.5px}section.social .hubg .pi{width:34px;height:34px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){section.social .hubg small:before{animation:none}.pf>.rip{display:none}}

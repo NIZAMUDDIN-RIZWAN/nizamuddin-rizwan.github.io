@@ -565,7 +565,7 @@ Object.assign(SFX,S)})();
 document.addEventListener('keydown',v=>{if(v.target.id=='cmd'||v.target.id=='fn'||v.target.id=='fm')SFX.beep()},true);
 /* scroll sounds */
 let mp={x:0,y:0},le=null,ls=0,st=0;addEventListener('pointermove',v=>mp={x:v.clientX,y:v.clientY},{passive:true});
-addEventListener('scroll',()=>{const t=performance.now();if(t-st<110)return;st=t;if(Math.abs(scrollY-ls)>520){ls=scrollY;SFX.beep()}const el=document.elementFromPoint(mp.x,mp.y)?.closest('a,button,summary,.card,.gauge,.pf,.shot,.tc');if(el&&el!==le)SFX.hover();le=el},{passive:true});
+addEventListener('scroll',()=>{const t=performance.now();if(t-st<300)return;st=t;if(Math.abs(scrollY-ls)>520){ls=scrollY;SFX.beep()}const el=document.elementFromPoint(mp.x,mp.y)?.closest('a,button,summary,.card,.gauge,.pf,.shot,.tc');if(el&&el!==le)SFX.hover();le=el},{passive:true});
 /* gauges */
 const b8=body;body=function(s){if(s.type!='chart')return b8(s);const n=i=>Math.max(0,Math.min(100,parseInt(i.tag)||0)),C=150,pt=(r,a)=>[(C+r*Math.cos(a*Math.PI/180)).toFixed(1),(C+r*Math.sin(a*Math.PI/180)).toFixed(1)];
 const N=40,seg=(p)=>Array.from({length:N},(_,k)=>{const a=-225+k*270/(N-1),[x1,y1]=pt(104,a),[x2,y2]=pt(128,a);return`<line class="sg${k/(N-1)*100<p?' l':''}" style="--k:${k};stroke:hsl(${Math.round(2+k/(N-1)*40)},100%,${50+k/N*10}%)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}).join('');
@@ -598,7 +598,7 @@ const r8=render;render=function(){r8();const o=new IntersectionObserver(a=>a.for
 if(typeof admin=='function'){const a8=admin;admin=function(){a8();const sel=$('#panel select');['telemetry','reactor','controls'].forEach(t=>el('option',sel,t));const g=box($('#panel'),'sfxf','Custom sound files');field(g,D,'sfx','Format: click=sounds/click.mp3, hover=sounds/hover.mp3, whoosh=sounds/whoosh.mp3, boot=sounds/boot.mp3','area')}}
 render();
 </script>
-<link rel="stylesheet" href="futuristic.css"><link rel="stylesheet" href="crimson.css">
-<script src="futuristic.js"></script><script src="crimson.js"></script>
+<link rel="stylesheet" href="futuristic.css"><link rel="stylesheet" href="crimson.css"><link rel="stylesheet" href="nova.css">
+<script src="futuristic.js"></script><script src="crimson.js"></script><script src="nova.js"></script>
 </body>
 </html>
