@@ -1,0 +1,80 @@
+/* crimson.css — structure layer: tele cards, core reactor, flight deck, perf (original colours) */
+:root{--glow:1;--scanspd:1;--rA:#a855f7;--rB:#ec4899}
+/* crimson.css — full red theme + redesigned speedometer, core, control deck */
+/* scroll bar + cursor ring */
+#crbar{position:fixed;left:0;top:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,#5b21b6,#a855f7,#ff8a1f);box-shadow:0 0 14px #a855f7}
+h2{position:relative}h2:hover{animation:crglitch .4s steps(2) 1}
+@keyframes crglitch{25%{text-shadow:3px 0 #a855f7,-3px 0 #00e5ff;translate:2px 0}75%{text-shadow:-3px 0 #a855f7,3px 0 #ff8a1f;translate:-2px 0}}
+.card,.pf,.shot{position:relative}.card:hover,.pf:hover{box-shadow:0 0 calc(30px*var(--glow)) #a855f755!important;border-color:#a855f7!important}
+/* telemetry tiles */
+.tc{border-color:#19e3e377!important;background:linear-gradient(160deg,#170c35,#05030f)!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));transition:translate .3s,box-shadow .3s}
+.tc:hover{translate:0 -6px}
+.tc:after{background:linear-gradient(#a855f730,#0000)!important}
+.tc:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#a855f710 0 1px,#0000 1px 14px);pointer-events:none}
+.tc i.sp{position:absolute;left:14px;right:14px;bottom:30px;height:22px;opacity:.8;pointer-events:none}
+.tc i.sp svg{width:100%;height:100%;overflow:visible}.tc i.sp path{fill:none;stroke:#19e3e3;stroke-width:1.6;stroke-dasharray:300;stroke-dashoffset:300;animation:crdraw 2.4s ease forwards,crflow 3s linear 2.4s infinite}
+@keyframes crdraw{to{stroke-dashoffset:0}}@keyframes crflow{50%{opacity:.4}}
+.lcd{color:#e6dcff!important;text-shadow:0 0 16px #a855f7,0 0 34px #a855f777!important}.lcd:before{color:#a855f724!important}
+.led u.on{background:#a855f7!important;box-shadow:0 0 8px #a855f7!important;animation:crled 1.8s ease-in-out infinite}.led u.on:nth-child(n+9){background:#ff8a1f!important;box-shadow:0 0 8px #ff8a1f!important}
+@keyframes crled{50%{filter:brightness(1.6)}}
+/* ---------- CORE REACTOR ---------- */
+.rp{border-color:#19e3e377!important;background:linear-gradient(160deg,#170c3599,#05030f99)!important;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));position:relative}
+.rp .bar{height:8px!important;background:#a855f722!important}.rp .bar i{background:repeating-linear-gradient(90deg,#a855f7 0 6px,#0000 6px 8px)!important;box-shadow:0 0 10px #a855f7!important}
+.rp>div{animation:crslide .7s both;animation-delay:calc(var(--k,0)*90ms)}@keyframes crslide{from{opacity:0;translate:-14px 0}}
+.rc{filter:drop-shadow(0 0 calc(26px*var(--glow)) #a855f788)}
+.rc .cr-spin{transform-origin:200px 200px;animation:spin 30s linear infinite}.rc .cr-spin.r{animation-direction:reverse;animation-duration:19s}.rc .cr-spin.f{animation-duration:9s}
+.rc .cr-sweep{transform-origin:200px 200px;animation:spin 4s linear infinite}
+.rc .cr-orb{transform-origin:200px 200px;animation:spin 7s linear infinite}
+.rc .cr-core{transform-origin:200px 200px;animation:crcore 2s ease-in-out infinite}@keyframes crcore{50%{scale:1.14}}
+.rc .cr-pulse{transform-origin:200px 200px;animation:crping 3s ease-out infinite}@keyframes crping{from{scale:.3;opacity:.9}to{scale:1.25;opacity:0}}
+.rc .cr-pulse.b{animation-delay:1.5s}
+.crecg{grid-column:1/-1;height:46px;overflow:hidden;position:relative}.crecg svg{width:200%;height:100%;animation:crscroll 5s linear infinite}.crecg path{fill:none;stroke:#19e3e3;stroke-width:1.6;filter:drop-shadow(0 0 4px #a855f7)}
+@keyframes crscroll{to{translate:-50% 0}}
+.wave i{background:linear-gradient(#ff8a1f,#a855f7)!important}
+/* ---------- SPEEDOMETER upgrades ---------- */
+/* ---------- CONTROL DECK ---------- */
+.deck{position:relative;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;padding:26px;border:1px solid #19e3e366;background:linear-gradient(180deg,#170c35,#05030f00),repeating-linear-gradient(45deg,#ffffff05 0 2px,#0000 2px 6px);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));box-shadow:inset 0 0 80px #a855f715}
+.deck:before{content:"FLIGHT DECK · CONTROL";position:absolute;left:26px;top:8px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.34em;color:#b9a4ff}
+.deck:after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,#0000,#a855f7,#0000);top:0;animation:crsweep calc(5s/var(--scanspd)) linear infinite;opacity:.8}
+@keyframes crsweep{to{top:100%}}
+.dk{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.dkh{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.26em;color:#b9a4ff;border-bottom:1px solid #19e3e344;padding-bottom:6px}
+.sw3{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #19e3e344;background:#00000055;position:relative}
+.sw3 .lamp{width:11px;height:11px;border-radius:50%;background:#1e1244;box-shadow:inset 0 0 3px #000;transition:.3s}
+.sw3.on .lamp{background:#a855f7;box-shadow:0 0 12px #a855f7,0 0 26px #a855f7;animation:crled 1.4s infinite}
+.sw3 span{flex:1;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#e6dcff}
+.tg2{position:relative;width:34px;height:52px;border:0;border-radius:8px;background:linear-gradient(90deg,#0d0722,#1e1244,#0d0722);cursor:pointer;box-shadow:inset 0 0 8px #000,0 0 0 1px #19e3e355}
+.tg2:after{content:"";position:absolute;left:50%;width:14px;height:26px;margin-left:-7px;top:22px;border-radius:7px;background:linear-gradient(90deg,#8a8a95,#fff,#8a8a95);box-shadow:0 4px 8px #000a;transition:top .22s cubic-bezier(.3,1.6,.5,1)}
+.tg2.on:after{top:4px;background:linear-gradient(90deg,#a855f7,#e6dcff,#a855f7)}
+.knob{--r:0deg;position:relative;width:132px;height:132px;margin:auto;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#4a4a58,#14080c 70%);box-shadow:0 0 0 6px #1a060c,0 0 0 7px #19e3e366,0 0 calc(30px*var(--glow)) #a855f755;transition:box-shadow .3s}
+.knob:before{content:"";position:absolute;inset:-18px;border-radius:50%;background:repeating-conic-gradient(from -135deg,#19e3e3 0 1.2deg,#0000 1.2deg 13.5deg);-webkit-mask:radial-gradient(circle,#0000 62%,#000 63%,#000 68%,#0000 69%);mask:radial-gradient(circle,#0000 62%,#000 63%,#000 68%,#0000 69%);clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%);opacity:.8}
+.knob i{position:absolute;inset:0;border-radius:50%;rotate:var(--r);transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}
+.knob i:after{content:"";position:absolute;left:50%;top:9px;width:5px;height:30px;margin-left:-2.5px;border-radius:3px;background:var(--rA);box-shadow:0 0 12px var(--rA)}
+.knob b{position:absolute;inset:34%;border-radius:50%;background:linear-gradient(135deg,var(--rA),var(--rB));box-shadow:0 0 18px var(--rA)}
+.kn-l{text-align:center;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#e6dcff;margin-top:6px}
+.slr{display:flex;flex-direction:column;gap:6px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#b9a4ff}
+.slr input{-webkit-appearance:none;appearance:none;height:10px;background:repeating-linear-gradient(90deg,#a855f744 0 3px,#0000 3px 8px);outline:0;border:1px solid #19e3e355}
+.slr input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:26px;background:linear-gradient(90deg,#8a8a95,#fff,#8a8a95);border:1px solid #a855f7;box-shadow:0 0 10px #a855f7}
+.slr input::-moz-range-thumb{width:16px;height:26px;background:#fff;border:1px solid #a855f7;border-radius:0}
+.horizon{width:100%;max-width:230px;margin:auto;aspect-ratio:1;border-radius:50%;border:3px solid #19e3e388;overflow:hidden;position:relative;box-shadow:0 0 30px #a855f744,inset 0 0 30px #000}
+.horizon i{position:absolute;inset:-40%;background:linear-gradient(#3a0612 50%,#12030800 50%,#a855f733 50.4%,#0d0722 51%);animation:crbank 7s ease-in-out infinite}
+.horizon svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes crbank{0%,100%{rotate:-9deg;translate:0 -6%}50%{rotate:9deg;translate:0 7%}}
+.rdo{font:700 22px Orbitron,ui-monospace,monospace;color:#e6dcff;text-shadow:0 0 12px #a855f7;text-align:center;letter-spacing:.1em}
+.rdo small{display:block;font:600 9px ui-monospace,monospace;letter-spacing:.3em;color:#b9a4ff}
+.warn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.warn em{font:600 9px ui-monospace,monospace;letter-spacing:.18em;font-style:normal;padding:4px 9px;border:1px solid #19e3e366;color:#b9a4ff}.warn em.on{background:#a855f7;color:#fff;box-shadow:0 0 12px #a855f7;animation:crblink2 1s steps(1) infinite}
+@keyframes crblink2{50%{opacity:.5}}
+.gbtn{position:relative;border:2px solid #a855f7;background:repeating-linear-gradient(45deg,#a855f7 0 8px,#0d0722 8px 16px);color:#fff;padding:14px;font:800 12px Orbitron,monospace;letter-spacing:.22em;cursor:pointer;text-shadow:0 0 6px #000,0 0 3px #000}
+.gbtn:hover{box-shadow:0 0 28px #a855f7}.gbtn:active{translate:0 2px}
+@media(max-width:900px){.deck{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.deck:after,.rc *,.spd-svg .cr-spin{animation:none!important}}
+
+.lcd{color:#7dffb0!important;text-shadow:0 0 14px #2cff8a!important}.lcd:before{color:#7dffb01c!important}
+.led u.on{background:#19e3e3!important;box-shadow:0 0 8px #19e3e3!important}.led u.on:nth-child(n+9){background:#ff8a1f!important;box-shadow:0 0 8px #ff8a1f!important}
+.deck:before{color:#b9a4ff}
+/* ---- speed: skip off-screen work ---- */
+section:not(.hero):not(:first-of-type){content-visibility:auto;contain-intrinsic-size:auto 760px}
+.rc,.knob,.spd-svg{contain:layout paint}
+.spd-bg{filter:none!important;animation:none!important}
+#nebula{will-change:auto}
+html.calm *:before,html.calm *:after{animation-duration:0s!important}
